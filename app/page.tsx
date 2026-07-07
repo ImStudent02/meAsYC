@@ -8,12 +8,16 @@ import Projects from "@/components/Projects";
 import GameSection from "@/components/GameSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { getSiteContent, getProjects } from "@/lib/data";
+import { getSiteContent, getProjects, getEducation, getExperience, getCertifications } from "@/lib/data";
 
 export default async function HomePage() {
-  const [content, projects] = await Promise.all([
+  // Query all database data concurrently
+  const [content, projects, education, experience, certifications] = await Promise.all([
     getSiteContent(),
     getProjects(),
+    getEducation(),
+    getExperience(),
+    getCertifications()
   ]);
 
   return (
@@ -39,12 +43,13 @@ export default async function HomePage() {
         card2Text={content.about_card2_text}
       />
 
-      {/* Resume section - Education and Experience */}
+      {/* Resume section - Education, Experience and Certifications */}
       <Resume
         eduTitle={content.edu_title}
-        eduText={content.edu_text}
+        education={education}
         expTitle={content.exp_title}
-        expText={content.exp_text}
+        experience={experience}
+        certifications={certifications}
       />
 
       {/* Projects bento grid */}

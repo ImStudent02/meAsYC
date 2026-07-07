@@ -56,3 +56,36 @@ export interface GameDef {
   icon: string;           // lucide icon name
   component: string;      // component identifier
 }
+
+// Interface for structured Education entries
+export interface EducationItem {
+  id: string;
+  degree: string;        // E.g. "B.Tech in Computer Science"
+  institution: string;   // E.g. "University of Tech"
+  duration: string;      // E.g. "2020 - 2024"
+  description: string;   // Additional details or bullet points
+  sort_order: number;    // Ordering position
+  created_at?: string;
+}
+
+// Interface for structured Experience entries
+export interface ExperienceItem {
+  id: string;
+  role: string;          // E.g. "Senior Software Engineer"
+  company: string;       // E.g. "Tech Solutions Inc"
+  duration: string;      // E.g. "2024 - Present"
+  description: string;   // Description of work / achievements
+  sort_order: number;    // Ordering position
+  created_at?: string;
+}
+
+// Interface for structured Certification entries
+export interface CertificationItem {
+  id: string;
+  title: string;         // E.g. "AWS Certified Developer"
+  issuer: string;        // E.g. "Amazon Web Services"
+  date: string;          // E.g. "2024"
+  url: string;           // Link to certification credential
+  sort_order: number;    // Ordering position
+  created_at?: string;
+}
