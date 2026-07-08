@@ -17,6 +17,8 @@ export default function Projects({ title, subtitle, projects }: ProjectsProps) {
   
   const [activeIndex, setActiveIndex] = useState(0);
   const [interactionTime, setInteractionTime] = useState(Date.now());
+  // Track images that fail to load to show a placeholder instead of broken image tags
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   // Auto-play loop every 5 seconds, resetting on interaction
   useEffect(() => {
@@ -125,9 +127,18 @@ export default function Projects({ title, subtitle, projects }: ProjectsProps) {
                       className={`w-full h-full object-cover transition-all duration-700 flex items-center justify-center ${isActive ? 'grayscale-0 scale-105' : 'grayscale'}`}
                       style={{ background: "color-mix(in srgb, var(--theme-surface-container-highest) 80%, transparent)" }}
                     >
-                      {project.image_url ? (
+                      {project.image_url && !failedImages[project.id] ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={project.image_url} alt={project.title} className="w-full h-full object-cover" draggable={false} />
+                        <img 
+                          src={project.image_url} 
+                          alt={project.title} 
+                          className="w-full h-full object-cover" 
+                          draggable={false} 
+                          onError={() => {
+                            // If image fails to load, mark it as failed in state
+                            setFailedImages((prev) => ({ ...prev, [project.id]: true }));
+                          }}
+                        />
                       ) : (
                         <Code2 size={64} style={{ color: "var(--theme-on-surface-variant)", opacity: 0.3 }} />
                       )}

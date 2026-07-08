@@ -98,3 +98,83 @@ CREATE POLICY "Public insert contact" ON contact_messages
 -- Only authenticated users can read/manage
 CREATE POLICY "Auth manage contact" ON contact_messages
   FOR ALL USING (auth.role() = 'authenticated');
+
+-- ============================================================
+-- 4. EDUCATION TABLE - Academic credentials
+-- ============================================================
+CREATE TABLE IF NOT EXISTS education (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  degree TEXT NOT NULL,
+  institution TEXT NOT NULL,
+  duration TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  sort_order INTEGER DEFAULT 0,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE education ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Public read education" ON education
+  FOR SELECT USING (true);
+
+CREATE POLICY "Auth manage education" ON education
+  FOR ALL USING (auth.role() = 'authenticated');
+
+-- Seed initial education data
+INSERT INTO education (degree, institution, duration, description, sort_order) VALUES
+  ('B.Tech in Computer Science', 'University of Tech', '2020 - 2024', 'Focus on Software Engineering & AI', 0)
+ON CONFLICT DO NOTHING;
+
+-- ============================================================
+-- 5. EXPERIENCE TABLE - Work history records
+-- ============================================================
+CREATE TABLE IF NOT EXISTS experience (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  role TEXT NOT NULL,
+  company TEXT NOT NULL,
+  duration TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  sort_order INTEGER DEFAULT 0,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE experience ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Public read experience" ON experience
+  FOR SELECT USING (true);
+
+CREATE POLICY "Auth manage experience" ON experience
+  FOR ALL USING (auth.role() = 'authenticated');
+
+-- Seed initial experience data
+INSERT INTO experience (role, company, duration, description, sort_order) VALUES
+  ('Senior Software Engineer', 'Tech Solutions Inc', '2024 - Present', 'Leading frontend architecture and cloud infrastructure.', 0),
+  ('Software Developer Intern', 'Innovate Labs', '2023 - 2024', 'Developed real-time collaboration features using WebSockets.', 1)
+ON CONFLICT DO NOTHING;
+
+-- ============================================================
+-- 6. CERTIFICATIONS TABLE - Professional certificates
+-- ============================================================
+CREATE TABLE IF NOT EXISTS certifications (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title TEXT NOT NULL,
+  issuer TEXT NOT NULL,
+  date TEXT NOT NULL,
+  url TEXT DEFAULT '',
+  sort_order INTEGER DEFAULT 0,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE certifications ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Public read certifications" ON certifications
+  FOR SELECT USING (true);
+
+CREATE POLICY "Auth manage certifications" ON certifications
+  FOR ALL USING (auth.role() = 'authenticated');
+
+-- Seed initial certifications data
+INSERT INTO certifications (title, issuer, date, url, sort_order) VALUES
+  ('AWS Certified Solutions Architect', 'Amazon Web Services', '2024', '#', 0),
+  ('TensorFlow Developer Certificate', 'Google', '2023', '#', 1)
+ON CONFLICT DO NOTHING;
