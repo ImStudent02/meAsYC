@@ -14,6 +14,9 @@ import {
   ArrowLeft,
   Menu,
   X,
+  GraduationCap,
+  Briefcase,
+  Award,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,6 +26,9 @@ const sidebarItems = [
   { label: "Dashboard", href: "/admin", icon: <LayoutDashboard size={18} /> },
   { label: "Site Content", href: "/admin/content", icon: <FileText size={18} /> },
   { label: "Projects", href: "/admin/projects", icon: <FolderOpen size={18} /> },
+  { label: "Experience", href: "/admin/experience", icon: <Briefcase size={18} /> },
+  { label: "Education", href: "/admin/education", icon: <GraduationCap size={18} /> },
+  { label: "Certifications", href: "/admin/certifications", icon: <Award size={18} /> },
 ];
 
 export default function AdminLayout({ children }: { children: ReactNode }) {

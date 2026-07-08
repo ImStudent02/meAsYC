@@ -32,9 +32,7 @@ const FIELDS: { key: string; label: string; type: "text" | "textarea" }[] = [
   { key: "about_card2_title", label: "About Card 2 Title", type: "text" },
   { key: "about_card2_text", label: "About Card 2 Text", type: "textarea" },
   { key: "edu_title", label: "Education Title", type: "text" },
-  { key: "edu_text", label: "Education Details", type: "textarea" },
   { key: "exp_title", label: "Experience Title", type: "text" },
-  { key: "exp_text", label: "Experience Details", type: "textarea" },
 ];
 
 export default function ContentEditor() {
